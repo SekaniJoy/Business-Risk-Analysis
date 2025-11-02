@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expert Business Analyst AI</title>
+    <!-- Load Inter font from Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght%40100..900&display=swap" rel="stylesheet">
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="web_page.css">
+    <script src="web_page.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.7/dist/purify.min.js"></script>
+</head>
+<body class="flex flex-col h-screen antialiased">
+
+<!-- Main Chat Container (HTML Structure) -->
+<div class="flex flex-col flex-1 max-w-4xl mx-auto w-full bg-white shadow-xl rounded-lg overflow-hidden my-4">
+
+    <!-- Header -->
+    <header class="bg-white border-b border-gray-200 p-4 flex justify-between items-center sticky top-0 z-10">
+        <h1 class="text-xl font-bold text-gray-800 flex items-center">
+            <svg xmlns="http://www.w3.org/2000/svg" class… 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 15H9v-2h2v2zm0-4H9v-6h2v6zm6.29-9.58L12 12.83 5.71 6.54a8 8 0 0 1 12.58 0zM12 20a8 8 0 0 1-7.07-4H19.07a8 8 0 0 1-7.07 4z"/>
+            </svg>
+            Expert Business Analyst (AI)
+        </h1>
+        <button id="reset-button" class="bg-red-500 hover:bg-red-600 text-white font-semibold py-2 px-4 text-sm rounded-lg transition duration-150 shadow-md">
+            Reset Chat
+        </button>
+    </header>
+
+    <main id="chat-history" class="flex-1 overflow-y-auto p-6 space-y-4">
+        <!-- Initial welcome message -->
+        <div class="flex justify-start">
+            <div class="bg-gray-100 p-4 rounded-xl max-w-xs sm:max-w-md shadow-sm ai-message">
+                <p class="text-sm text-gray-700">Hello! I am your Expert Business Analyst. I specialize in strategic planning, financial evaluation, and operational analysis using the **BA Response Framework**. To get started, please describe a business scenario, challenge, or idea you'd like me to analyze.</p>
+            </div>
+        </div>
+        <!-- Messages will be appended here -->
+    </main>
+
+    <!-- Loading Indicator -->
+    <div id="loading-indicator" class="flex justify-center p-2 hidden">
+        <div class="flex items-center space-x-2 text-blue-600">
+            <div class="w-4 h-4 border-2 border-blue-600 border-t-transparent border-solid rounded-full animate-spin"></div>
+            <span class="font-medium text-sm">Analyzing...</span>
+        </div>
+    </div>
+
+    <!-- Input Area (Fixed at the bottom) -->
+    <div class="p-4 bg-white border-t border-gray-200 sticky bottom-0">
+        <div class="flex space-x-3">
+            <input type="text" id="user-input" placeholder="Analyze the risk of market entry for a new SaaS product..."
+                   class="flex-1 p-3 border border-gray-300 rounded-xl focus:ring-blue-500 focus:border-blue-500 transition duration-150 text-gray-700"
+                   onkeypress="if(event.key === 'Enter') document.getElementById('send-button').click()">
+            <button id="send-button"
+                    class="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-6 rounded-xl transition duration-150 shadow-md hover:shadow-lg disabled:opacity-50 disabled:cursor-not-allowed"
+                    disabled>
+                Send
+            </button>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
